@@ -1,122 +1,72 @@
 <!doctype html>
-<!-- KASHICODE SCRIPTED TUI DEMO: static presentation only; no harness backend or model connection. -->
+<!-- Kashicode portfolio demo. All terminal activity is scripted. -->
 <html lang="en">
 	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="description" content="The Kashicode coding harness interface." />
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="A scripted Kashicode terminal session." />
 		<title>Kashicode Terminal</title>
-		<link rel="stylesheet" href="./styles.css" />
+		<link rel="stylesheet" href="./styles.css?v=context-blocks" />
+		<script src="./demo.js?v=context-blocks" defer></script>
 	</head>
 	<body>
-		<main class="demo-stage">
-			<section class="terminal-window" aria-label="Kashicode terminal">
-				<header class="terminal-titlebar">
-					<div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-					<div class="terminal-title" id="terminal-title">
-						<span class="folder-icon" aria-hidden="true"></span>
-						<span id="terminal-title-text">kashi — zsh — 142×46</span>
-					</div>
-					<div class="titlebar-spacer" aria-hidden="true"></div>
-				</header>
-
-				<div class="terminal-viewport">
-					<section class="shell-screen" id="shell-screen" aria-label="Command line">
-						<div class="shell-output" id="shell-output" aria-live="polite"></div>
-						<form class="shell-prompt-line" id="shell-form" autocomplete="off">
-							<span class="shell-user">kashi@studio-mac</span><span class="shell-separator">:</span><span class="shell-path">~/portfolio-lab</span><span class="shell-symbol">%</span>
-							<input id="shell-input" aria-label="Terminal command" autocomplete="off" spellcheck="false" />
-						</form>
-					</section>
-
-					<section class="kashicode-screen" id="kashicode-screen" aria-label="Kashicode interface" hidden>
-						<header class="kashi-header">
-							<strong class="kashi-brand">kashicode</strong>
-							<div class="kashi-hotkeys" aria-label="Keyboard shortcuts">
-								<span><b>/</b> commands</span><i>·</i>
-								<span><b>ctrl+l</b> model</span><i>·</i>
-								<span><b>shift+tab</b> thinking</span><i>·</i>
-								<span><b>ctrl+r</b> then <b>1–4</b> activity</span><i>·</i>
-								<span><b>!</b> bash</span><i>·</i>
-								<span><b>ctrl+c</b></span><i>·</i>
-								<span><b>ctrl+d</b> clear/exit</span>
-							</div>
-						</header>
-
-						<div class="kashi-rule"></div>
-						<div class="mode-line">
-							<span>Mode: <b>Coding</b></span><i>·</i>
-							<span>Repository memory: <b id="memory-mode-label">Read + update</b></span><i>·</i>
-							<span class="demo-label">SCRIPTED DEMO · NO MODEL/BACKEND</span>
-						</div>
-
-						<div class="kashi-workspace">
-							<section class="conversation-pane" aria-label="Conversation">
-								<div class="transcript" id="transcript" aria-live="polite"></div>
-								<button class="latest-button" id="latest-button" type="button" hidden>↓ latest</button>
-							</section>
-
-							<aside class="sidebar-rail" aria-label="Context and harness state">
-								<div class="context-panel">
-									<div class="context-line"><span class="muted">cwd</span> <span>~/portfolio-lab</span></div>
-									<button class="view-toggle" id="view-toggle" type="button" title="Toggle user/model transcript view">
-										<span class="muted">view</span> <span class="active" id="view-user">USER</span> <i>·</i> <span id="view-model">model</span> <span class="shortcut">ctrl+x</span>
-									</button>
-
-									<div class="panel-rule"></div>
-									<div class="context-heading"><strong>CONTEXT</strong> <b id="context-percent">1.6%</b></div>
-									<div class="context-used"><span class="muted">used</span> <span id="context-used">4.4k / 272k tokens</span> <b>auto</b></div>
-									<div class="context-meter"><span id="context-meter-fill"></span></div>
-
-									<div class="panel-rule"></div>
-									<div class="panel-title allocation-title">ALLOCATION</div>
-									<div class="allocation-list" id="allocation-list"></div>
-
-									<div class="panel-rule"></div>
-									<div class="panel-title skills-title">SKILLS <span id="skill-count">3</span></div>
-									<ul class="resource-list" id="skill-list"></ul>
-
-									<div class="panel-rule"></div>
-									<div class="panel-title files-title">FILES <span id="file-count">1</span></div>
-									<ul class="resource-list" id="file-list"></ul>
-
-									<div class="panel-rule"></div>
-									<div class="panel-title tools-title">TOOLS <span id="tool-count">9</span></div>
-									<div class="tool-list" id="tool-list">read bash edit write grep find ls history repo-info</div>
-								</div>
-							</aside>
-						</div>
-
-						<section class="prompt-region" aria-label="Kashicode prompt editor">
-							<div class="prompt-title">PROMPT</div>
-							<form id="prompt-form" autocomplete="off">
-								<textarea id="prompt-input" rows="1" aria-label="Ask Kashicode" autocomplete="off" spellcheck="false"></textarea>
-							</form>
-							<div class="command-menu" id="command-menu" role="listbox" aria-label="Commands" hidden></div>
-						</section>
-
-						<footer class="kashi-footer">
-							<div class="footer-cwd">~</div>
-							<div class="footer-stats-row">
-								<span id="footer-stats">↑0 ↓0 1.6%/272k (auto)</span>
-								<span class="footer-model">(<span id="footer-provider">demo</span>) <b id="footer-model">kashi-portfolio</b> <i>•</i> <b id="footer-thinking">medium</b></span>
-							</div>
-						</footer>
-
-						<div class="terminal-dialog-backdrop" id="model-dialog" hidden>
-							<div class="terminal-dialog" role="dialog" aria-modal="true" aria-labelledby="model-dialog-title">
-								<div class="dialog-title" id="model-dialog-title">Select model</div>
-								<div class="dialog-subtitle">Available configurations</div>
-								<div class="model-options" id="model-options"></div>
-								<div class="dialog-help">↑/↓ select · enter confirm · esc cancel</div>
-							</div>
-						</div>
-					</section>
-				</div>
+		<main class="terminal" aria-label="Kashicode terminal demo">
+			<header class="titlebar">
+				<div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+				<span id="terminal-title">kashi — zsh</span>
+				<button id="replay" type="button" aria-label="Replay demo" title="Replay demo">&#x21bb;</button>
+			</header>
+			<section class="shell-screen" id="shell-screen" aria-label="Startup terminal">
+				<div class="shell-message">Last login: Tue Aug 11 19:42:06 on ttys003</div>
+				<div class="shell-line"><span class="shell-user">kashi@studio-mac</span>:<span class="shell-path">~/portfolio-lab</span> % <span id="shell-command"></span><span class="shell-cursor" id="shell-cursor" aria-hidden="true"></span></div>
+				<div class="shell-message" id="shell-starting" hidden>Starting Kashicode…</div>
 			</section>
+			<div class="screen" id="coding-screen" hidden>
+				<header class="tui-header">
+					<div><strong>kashicode</strong><span class="identity">Mode: Coding <span aria-hidden="true">·</span> Repository Memory: No memory</span></div>
+					<div class="shortcuts">
+						<span><kbd>/</kbd> commands</span><span><kbd>shift+tab</kbd> thinking</span><span><kbd>ctrl+r</kbd> block detail</span>
+					</div>
+				</header>
+				<div class="workspace">
+					<section class="conversation" aria-label="Conversation" tabindex="0">
+						<div class="transcript" id="transcript"></div>
+					</section>
+					<aside class="sidebar" aria-label="Context and allocation" tabindex="0">
+						<div class="context-panel">
+							<div><span class="muted">cwd</span> ~</div>
+							<button id="view" type="button" aria-label="Model view" aria-pressed="false" title="Toggle user/model view (Ctrl+X)">
+								<span class="muted">view</span> <span id="user-view" class="active">USER</span> · <span id="model-view">model</span> <kbd>ctrl+x</kbd>
+							</button>
+							<div class="panel-section">
+								<div><strong class="accent">CONTEXT</strong> <strong id="context-percent"></strong></div>
+								<div class="muted">used <span id="context-used"></span> <span class="success">auto</span></div>
+								<div class="meter" aria-hidden="true"><span id="context-meter"></span></div>
+							</div>
+							<div class="panel-section">
+								<strong class="category-system">ALLOCATION</strong>
+								<div id="allocation"></div>
+							</div>
+							<div class="panel-section"><strong class="category-skills">SKILLS 0</strong></div>
+							<div class="panel-section"><strong class="category-files">FILES 0</strong></div>
+							<div class="panel-section"><strong class="category-tools">TOOLS 7</strong><div class="muted" id="tool-list"></div></div>
+						</div>
+					</aside>
+				</div>
+				<form class="prompt" id="prompt-form" autocomplete="off">
+					<label for="prompt-input">PROMPT</label>
+					<div class="editor">
+						<textarea id="prompt-input" rows="1" spellcheck="false" autocomplete="off"></textarea>
+						<button class="send" type="submit" title="Send prompt" aria-label="Send prompt" hidden>&#x21b5;</button>
+					</div>
+					<div class="command-menu" id="commands" hidden></div>
+				</form>
+				<footer class="footer">
+					<span>demo</span>
+				<span><span id="model-name">gpt-6.2 sol</span> <span aria-hidden="true">•</span> <strong id="thinking-level">medium</strong></span>
+				</footer>
+			</div>
+			<p class="sr-only" id="status" role="status"></p>
 		</main>
-
-		<noscript>Kashicode requires JavaScript.</noscript>
-		<script src="./demo.js"></script>
 	</body>
 </html>
