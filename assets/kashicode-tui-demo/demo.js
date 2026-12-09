@@ -374,11 +374,16 @@
 		return "The game is in `~/Desktop/arcade/tetris.html`. What would you like to change?";
 	}
 
-	function setInput(value) {
-		input.value = value;
+	function resizeInput() {
 		input.style.height = "auto";
-		if (value) input.style.height = `${Math.min(62, input.scrollHeight)}px`;
-		send.hidden = !value.trim();
+		if (input.value) input.style.height = `${input.scrollHeight}px`;
+	}
+
+	function setInput(value, { scripted = false } = {}) {
+		input.value = value;
+		send.hidden = scripted || !value.trim();
+		resizeInput();
+		if (scripted) input.scrollTop = input.scrollHeight;
 	}
 
 	function updateMenu() {
@@ -433,11 +438,10 @@
 
 		if (!MOTION.matches) {
 			if (!(await pause(300, signal))) return;
-			for (let index = 5; index < PROMPT.length; index += 5) {
-				input.value = PROMPT.slice(0, index);
-				if (!(await pause(27, signal))) return;
+			for (let index = 0; index < PROMPT.length; index += 5) {
+				if (index > 0 && !(await pause(54, signal))) return;
+				setInput(PROMPT.slice(0, index + 5), { scripted: true });
 			}
-			input.value = PROMPT;
 			if (!(await pause(210, signal))) return;
 		}
 		setInput("");
@@ -518,6 +522,7 @@
 		const charWidth = Number.parseFloat(fontSize) * 0.602;
 		terminalSize = `${Math.floor(width / charWidth)}×${Math.floor((height - 28) / Number.parseFloat(lineHeight))}`;
 		updateTerminalTitle();
+		resizeInput();
 		followTranscript();
 	}).observe(terminal);
 

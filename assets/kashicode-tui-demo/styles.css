@@ -211,10 +211,13 @@ textarea {
 	flex: 1;
 	min-width: 0;
 	width: 100%;
+	max-height: min(45vh, 8lh);
 	margin: 0;
 	border: 0;
 	padding: 0.43em 1ch;
 	resize: none;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
 	background: transparent;
 	color: inherit;
 	line-height: var(--line);
